@@ -111,15 +111,15 @@ The technologies below are taken from the solution project files and the checked
 
 Key package references declared in the project files include:
 
-- \x60Microsoft.EntityFrameworkCore\x60 — 8.0.13
-- \x60Microsoft.EntityFrameworkCore.SqlServer\x60 — 8.0.13
-- \x60Microsoft.AspNetCore.Identity.EntityFrameworkCore\x60 — 8.0.13
-- \x60Microsoft.EntityFrameworkCore.Tools\x60 — 8.0.13
-- \x60AutoMapper.Extensions.Microsoft.DependencyInjection\x60 — 12.0.1
-- \x60Newtonsoft.Json\x60 — 13.0.3
-- \x60Stripe.net\x60 — 48.0.2
+- `Microsoft.EntityFrameworkCore` — 8.0.13
+- `Microsoft.EntityFrameworkCore.SqlServer` — 8.0.13
+- `Microsoft.AspNetCore.Identity.EntityFrameworkCore` — 8.0.13
+- `Microsoft.EntityFrameworkCore.Tools` — 8.0.13
+- `AutoMapper.Extensions.Microsoft.DependencyInjection` — 12.0.1
+- `Newtonsoft.Json` — 13.0.3
+- `Stripe.net` — 48.0.2
 
-The frontend also includes Bootstrap, jQuery, jQuery Validation, and unobtrusive validation assets under \x60PresentationLayer/wwwroot/lib\x60.
+The frontend also includes Bootstrap, jQuery, jQuery Validation, and unobtrusive validation assets under `PresentationLayer/wwwroot/lib`.
 
 ---
 
@@ -127,7 +127,7 @@ The frontend also includes Bootstrap, jQuery, jQuery Validation, and unobtrusive
 
 Learnova follows a **three-tier architecture**. The Presentation Layer handles HTTP requests and renders the MVC views; the Business Logic Layer coordinates application workflows; and the Data Access Layer owns persistence concerns.
 
-\x60\x60\x60mermaid
+```mermaid
 flowchart TD
     Browser["Browser"]
     subgraph Presentation["Presentation Layer — ASP.NET Core MVC"]
@@ -167,7 +167,7 @@ flowchart TD
     Context --- Identity
     Controllers -->|"Checkout / invoices"| Stripe
     Migrations --> Context
-\x60\x60\x60
+```
 
 ### Layer Responsibilities
 
@@ -195,7 +195,7 @@ This documentation describes the architecture visible in the code; it does not c
 
 The solution is organized into three main projects:
 
-\x60\x60\x60text
+```text
 Learnova/
 ├── E-LearningProject.sln
 │
@@ -243,7 +243,7 @@ Learnova/
     ├── Migrations/
     ├── Repositories/
     └── DataAccessLayer.csproj
-\x60\x60\x60
+```
 
 ---
 
@@ -258,24 +258,24 @@ Learnova/
 
 ### 1. Clone the Repository
 
-\x60\x60\x60bash
+```bash
 git clone https://github.com/saadpy111/Learnova.git
 cd Learnova
-\x60\x60\x60
+```
 
 ### 2. Restore Dependencies
 
-\x60\x60\x60bash
+```bash
 dotnet restore E-LearningProject.sln
-\x60\x60\x60
+```
 
 ### 3. Configure Application Settings
 
-The web project reads its database connection string from \x60ConnectionStrings:DefaultConnection\x60 and Stripe credentials from \x60Stripe:SecretKey\x60 and \x60Stripe:PublishableKey\x60.
+The web project reads its database connection string from `ConnectionStrings:DefaultConnection` and Stripe credentials from `Stripe:SecretKey` and `Stripe:PublishableKey`.
 
 Use .NET User Secrets for local development rather than placing credentials in tracked JSON files:
 
-\x60\x60\x60bash
+```bash
 dotnet user-secrets init --project PresentationLayer/PresentationLayer.csproj
 
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your-sql-server-connection-string>" --project PresentationLayer/PresentationLayer.csproj
@@ -283,44 +283,44 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your-sql-server-
 dotnet user-secrets set "Stripe:SecretKey" "<your-stripe-test-secret-key>" --project PresentationLayer/PresentationLayer.csproj
 
 dotnet user-secrets set "Stripe:PublishableKey" "<your-stripe-test-publishable-key>" --project PresentationLayer/PresentationLayer.csproj
-\x60\x60\x60
+```
 
 Alternatively, provide the same settings through environment variables:
 
 | Setting | Environment variable |
 |---|---|
-| \x60ConnectionStrings:DefaultConnection\x60 | \x60ConnectionStrings__DefaultConnection\x60 |
-| \x60Stripe:SecretKey\x60 | \x60Stripe__SecretKey\x60 |
-| \x60Stripe:PublishableKey\x60 | \x60Stripe__PublishableKey\x60 |
+| `ConnectionStrings:DefaultConnection` | `ConnectionStrings__DefaultConnection` |
+| `Stripe:SecretKey` | `Stripe__SecretKey` |
+| `Stripe:PublishableKey` | `Stripe__PublishableKey` |
 
 Create a SQL Server database and ensure the configured SQL Server instance is reachable by the application.
 
-> **Credential safety:** Do not reuse credentials found in tracked configuration files. Use your own Stripe test keys and keep all secret values out of Git. The current repository history includes Stripe test credentials in \x60PresentationLayer/appsettings.json\x60; those credentials should be revoked/rotated by the repository maintainers.
+> **Credential safety:** Do not reuse credentials found in tracked configuration files. Use your own Stripe test keys and keep all secret values out of Git. The current repository history includes Stripe test credentials in `PresentationLayer/appsettings.json`; those credentials should be revoked/rotated by the repository maintainers.
 
 ### 4. Apply Database Migrations
 
 The repository includes Entity Framework Core migrations in the Data Access Layer. If the EF Core CLI is not installed, install a .NET 8-compatible version of the tool:
 
-\x60\x60\x60bash
+```bash
 dotnet tool install --global dotnet-ef --version 8.*
-\x60\x60\x60
+```
 
 Then, after confirming the current solution builds and the DbContext can be resolved, apply migrations:
 
-\x60\x60\x60bash
+```bash
 dotnet ef database update --project DataAccessLayer/DataAccessLayer.csproj --startup-project PresentationLayer/PresentationLayer.csproj
-\x60\x60\x60
+```
 
 ### 5. Run the Application
 
-\x60\x60\x60bash
+```bash
 dotnet run --project PresentationLayer/PresentationLayer.csproj
-\x60\x60\x60
+```
 
 The checked-in launch profiles configure local development URLs:
 
-- HTTP: \x60http://localhost:5144\x60
-- HTTPS: \x60https://localhost:7082\x60
+- HTTP: `http://localhost:5144`
+- HTTPS: `https://localhost:7082`
 
 The application is an ASP.NET Core MVC web application; no Swagger/OpenAPI endpoint is configured in the current source.
 
@@ -340,10 +340,10 @@ These are not documented as existing capabilities. The solution can be built wit
 
 The README documents the implementation as it exists in the repository. A few items need attention before treating the application as ready for a fresh local setup or deployment:
 
-1. **Duplicate DbContext declaration:** both \x60DataAccessLayer/Data/ELearningDbContext.cs\x60 and \x60DataAccessLayer/Data/ElearningDbContext.cs\x60 declare a class named \x60ELearningDbContext\x60 in the global namespace. This appears to be a compile-time naming conflict and should be reconciled in a separate code change.
-2. **Machine-specific configuration:** the committed \x60DefaultConnection\x60 value in \x60PresentationLayer/appsettings.json\x60 points to a developer-specific SQL Server instance. Override it with your own local connection string.
+1. **Duplicate DbContext declaration:** both `DataAccessLayer/Data/ELearningDbContext.cs` and `DataAccessLayer/Data/ElearningDbContext.cs` declare a class named `ELearningDbContext` in the global namespace. This appears to be a compile-time naming conflict and should be reconciled in a separate code change.
+2. **Machine-specific configuration:** the committed `DefaultConnection` value in `PresentationLayer/appsettings.json` points to a developer-specific SQL Server instance. Override it with your own local connection string.
 3. **Stripe credentials in tracked configuration:** test credentials are present in the committed appsettings file. Rotate/revoke them and use User Secrets or environment variables for future configuration.
-4. **Development administrator seed:** \x60PresentationLayer/Program.cs\x60 creates an initial administrator account using hard-coded credentials. Replace or remove this development seed before deploying the application.
+4. **Development administrator seed:** `PresentationLayer/Program.cs` creates an initial administrator account using hard-coded credentials. Replace or remove this development seed before deploying the application.
 
 No application code or configuration has been changed as part of this documentation update.
 
